@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  auth-service:
+    container_name: auth-service
+    build:
+      context: ./backend/auth
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    # depends_on:
+    #   - mongo-db
+    env_file:
+      - ./backend/auth/.env
+    volumes:
+      - ./backend/auth:/app
+      - /app/node_modules
+    restart: unless-stopped
+    command: npm run dev

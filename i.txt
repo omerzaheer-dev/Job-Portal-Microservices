@@ -1,0 +1,2 @@
+npm i -D prettier typescript ts-node eslint @typescript-eslint/parser @typescript-eslint/eslint-plugin nodemon @types/node @types/express @types/jsonwebtoken @types/multer @types/dotenv @types/cookie-parser @types/cors @types/bcrypt
+npm i cookie-parser cors express jsonwebtoken multer mongoose node-cron zod bcrypt cloudinary cloudinary-build-url concurrently dotenv jiti helmet winston

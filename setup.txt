@@ -1,0 +1,80 @@
+npx tsc --init 
+npm init -y
+npm init @eslint/config
+
+
+ctrl+shift+p -> add git ignore or from //https://mrkandreev.name/snippets/gitignore-generator/
+npm install --save-dev typescript ts-node nodemon @types/node
+
+
+.prettierrc.json file {
+
+    {
+    "singleQuote":false,
+    "bracketSpacing": true,
+    "tabWidth": 2,
+    "trailingComma": "es5",
+    "semi": true,
+    "printWidth": 100
+}
+}
+
+.prettierignore file {
+/.vscode
+/node_modules
+./dist
+
+*.env
+.env
+.env.
+}
+
+
+
+
+
+
+docker build -t job-portal-microservice .
+docker run -p 3000:3000 --name backend job-portal-microservice
+docker run -p 3000:3000 --name backend --env-file .env job-portal-microservice:latest
+docker-compose up --build
+docker-compose up --build -d  //detached mode
+docker-compose down
+
+
+
+
+
+//client side packages 
+
+npm i -D eslint prettier @eslint/js globals eslint-plugin-react-hooks eslint-plugin-react-refresh
+
+//server 
+npm i -d eslint prettier
+"scripts": {
+  "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
+  "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix",
+  "format": "prettier --write ."
+}
+
+eslint.config.js file {
+    export default [
+        {
+            files: ['**/*.ts'],
+            rules: {
+                semi: 'error',
+                "no-unused-vars":'warn'
+            }
+        }
+    ]
+}
+
+
+
+
+go to settings in github project
+branches -> add branch classic rules protesctio -> branch name pattern
+write main
+require a pull request before merging
+require status checks to pass before merging -> search for build and lint
+    disable require approvals
